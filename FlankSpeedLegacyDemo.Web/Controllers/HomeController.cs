@@ -55,6 +55,7 @@ public class HomeController : Controller
             .Include(al => al.WorkItem)
             .Include(al => al.PerformedByUser)
             .OrderByDescending(al => al.Timestamp)
+            .ThenBy(al => al.Id)
             .Take(10)
             .ToList();
 
