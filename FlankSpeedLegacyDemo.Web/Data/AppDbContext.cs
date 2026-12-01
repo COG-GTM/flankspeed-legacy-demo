@@ -117,5 +117,8 @@ public class AppDbContext : DbContext
 
         modelBuilder.Entity<WorkItem>()
             .HasIndex(w => w.SubmittedByUserId);
+
+        modelBuilder.Entity<AuditLog>()
+            .HasIndex(al => al.Timestamp);
     }
 }
