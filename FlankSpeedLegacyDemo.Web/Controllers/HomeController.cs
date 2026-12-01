@@ -42,6 +42,7 @@ public class HomeController : Controller
         // My assigned items
         var currentUserId = _currentUserService.GetCurrentUserId();
         ViewBag.MyItems = _context.WorkItems
+            .AsNoTracking()
             .Where(w => w.AssignedToUserId == currentUserId)
             .Include(w => w.Status)
             .Include(w => w.Category)
@@ -50,9 +51,11 @@ public class HomeController : Controller
 
         // Recent activity
         ViewBag.RecentActivity = _context.AuditLogs
+            .AsNoTracking()
             .Include(al => al.WorkItem)
             .Include(al => al.PerformedByUser)
             .OrderByDescending(al => al.Timestamp)
+            .ThenBy(al => al.Id)
             .Take(10)
             .ToList();
 
