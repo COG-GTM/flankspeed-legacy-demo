@@ -79,7 +79,7 @@ dotnet restore
 dotnet run
 
 # 5. Open in browser
-# Navigate to https://localhost:5001 (or the URL shown in terminal)
+# Navigate to http://localhost:5000 (the "Now listening on" URL shown in terminal)
 # SQLite database auto-creates and seeds on first run
 ```
 
